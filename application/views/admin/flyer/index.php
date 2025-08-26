@@ -46,9 +46,9 @@
                             <td><?= $f->tgl_selesai; ?></td>
                             <td>
                                 <?php if ($f->status == 'aktif'): ?>
-                                    <span style="color:green;font-weight:bold;"> Aktif</span>
+                                <span style="color:green;font-weight:bold;">Aktif</span>
                                 <?php else: ?>
-                                    <span style="color:red;font-weight:bold;"> Tidak Aktif</span>
+                                <span style="color:red;font-weight:bold;">Tidak Aktif</span>
                                 <?php endif; ?>
                             </td>
                             <td>

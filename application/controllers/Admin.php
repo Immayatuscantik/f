@@ -11,6 +11,11 @@ class Admin extends CI_Controller {
         $this->load->model('Kategori_model');
         $this->load->library('session');
         $this->load->helper(['url', 'form']);
+
+        // Cek login
+        if (!$this->session->userdata('logged_in')) {
+            redirect('auth/login');
+        }
     }
 
     // List semua flyer (admin bisa lihat semua)

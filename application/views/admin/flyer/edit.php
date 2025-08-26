@@ -54,10 +54,10 @@
   <div class="form-group mb-3">
    <label>Status</label>
    <select name="status" class="form-control">
-    <option value="Aktif" <?= ($flyer->status == 'Aktif') ? 'selected' : ''; ?>>Aktif</option>
-    <option value="Tidak Aktif" <?= ($flyer->status == 'Tidak Aktif') ? 'selected' : ''; ?>>Tidak Aktif</option>
+       <option value="aktif" <?= ($flyer->status == 'aktif') ? 'selected' : ''; ?>>Aktif</option>
+       <option value="tidak aktif" <?= ($flyer->status == 'tidak aktif') ? 'selected' : ''; ?>>Tidak Aktif</option>
    </select>
-  </div>
+</div>
 
   <br><br>
   <div class="form-actions">
