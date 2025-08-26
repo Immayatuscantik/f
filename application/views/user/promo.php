@@ -186,14 +186,14 @@
     </style>
 </head>
 <body>
-    <!-- Header -->
-<header class="header-top">
-    <div class="header-left">
-        <img src="<?= base_url('assets/icons/sakinah_logo.png'); ?>" class="logo" alt="Logo Sakinah Mart">
-    </div>
-</header>
-    <div class="container">
-        <div class="header-bar">
+        <!-- Header -->
+    <header class="header-top">
+        <div class="header-left">
+            <img src="<?= base_url('assets/icons/sakinah_logo.png'); ?>" class="logo" alt="Logo Sakinah Mart">
+        </div>
+    </header>
+            <div class="container">
+                <div class="header-bar">
             <div class="header-col header-left"></div>
             <div class="header-col header-center">
                 <h2><?= $kategori->nama_kategori; ?></h2>
