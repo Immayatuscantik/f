@@ -36,35 +36,30 @@
             font-weight: 600;
         }
         
-        .header-col {
-            margin-top: 30px;  /* biar gak ketumpuk logo */
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 20px;
-        }
+        .header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 110px;
+    padding: 12px 20px;
+    position: relative;
+}
+
         .header-left { justify-content: flex-start; }
         .header-center { justify-content: center; }
         .header-right { justify-content: flex-end; }
 
-        .btn-kembali {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: #f5f6fa;
-            color: #fffefeff;
-            font-size: 18px;
-            text-decoration: none;
-            transition: background-color 0.3s;
-        }
+        .header-bar .btn-kembali {
+    position: absolute;
+    right: 20px;
+}
+
         .btn-kembali:hover {
             background-color: #29a96f;
         }
         .btn-icon {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 40px;
@@ -194,15 +189,11 @@
     </header>
             <div class="container">
                 <div class="header-bar">
-            <div class="header-col header-left"></div>
-            <div class="header-col header-center">
-                <h2><?= $kategori->nama_kategori; ?></h2>
-            </div>
-            <div class="header-col header-right">
-                <a href="<?= site_url('user'); ?>" class="btn-icon btn-kembali">
-                    <i class="fa-solid fa-arrow-left"></i>
-                </a>
-            </div>
+    <h2><?= $kategori->nama_kategori; ?></h2>
+    <a href="<?= site_url('user'); ?>" class="btn-icon btn-kembali">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+</div>
         </div>
 
         <div class="swiper">
