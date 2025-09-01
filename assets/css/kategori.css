@@ -1,11 +1,14 @@
 /* Reset dan font */
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     background-color: #f8f9fa;
 }
 
+
 /* Sidebar */
+
 .sidebar {
     position: fixed;
     top: 0;
@@ -44,18 +47,24 @@ body {
     font-weight: bold;
 }
 
+
 /* Container */
+
 .container {
     margin-left: 200px;
     padding: 20px;
 }
 
+
 /* Judul Halaman */
+
 h2 {
     margin-bottom: 20px;
 }
 
+
 /* Tombol */
+
 .btn {
     float: right;
     padding: 8px 12px;
@@ -93,15 +102,18 @@ h2 {
     background-color: #c82333;
 }
 
+
 /* Tabel */
+
 .table {
     width: 100%;
     border-collapse: collapse;
     background-color: white;
-    box-shadow: 0 0 8px rgba(0,0,0,0.05);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
 }
 
-.table th, .table td {
+.table th,
+.table td {
     border: 1px solid #ddd;
     padding: 8px;
     text-align: center;
@@ -111,11 +123,9 @@ h2 {
     background-color: #f2f2f2;
 }
 
-.table img {
-    border-radius: 4px;
-}
 
 /* Alert */
+
 .alert {
     padding: 10px;
     margin-bottom: 15px;

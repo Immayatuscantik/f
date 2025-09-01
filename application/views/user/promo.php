@@ -1,250 +1,236 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <title><?= $kategori->nama_kategori; ?></title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>
-        /* ========================= */
-        /* Header */
-        /* ========================= */
-        .header-top {
-            position: fixed; /* biar nempel di atas */
-            top: 0;
-            left: 0;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            background: linear-gradient(120deg, #e8f5e9 0%, #d7e7d7 40%, #daf2db 100%);
-            padding: 16px 24px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            z-index: 1000; /* biar selalu di atas elemen lain */
-        }
+ <title><?= $kategori->nama_kategori; ?></title>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <style>
+ /* ========================= */
+ /* Header */
+ /* ========================= */
+ body {
+  font-family: "Lato", Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #e8f5e9 0%, #d7e7d7 40%, #daf2db 100%);
+  overflow-x: hidden;
+ }
 
-        .header-top .logo {
-            max-height: 65px;
-            width: auto;
-            height: auto;
-        }
+ .header-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(120deg, #e8f5e9 0%, #d7e7d7 40%, #daf2db 100%);
+  padding: 12px 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+ }
 
-        .header-bar h1 {
-            font-size: 24px;
-            color: #c5eec7;
-            margin: 0;
-            font-weight: 600;
-        }
-        
-        .header-bar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 110px;
-    padding: 12px 20px;
-    position: relative;
-}
+ .logo {
+  max-height: 50px;
+  width: auto;
+ }
 
-        .header-left { justify-content: flex-start; }
-        .header-center { justify-content: center; }
-        .header-right { justify-content: flex-end; }
+ .container {
+  max-width: 1300px;
+  margin: 120px auto 40px auto;
+  /* beri top margin agar tidak tertutup header */
+  padding: 0 16px;
+ }
 
-        .header-bar .btn-kembali {
-    position: absolute;
-    right: 20px;
-}
+ h2 {
+  font-size: 1.8rem;
+  color: #006a02;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 24px;
+ }
 
-        .btn-kembali:hover {
-            background-color: #29a96f;
-        }
-        .btn-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: #ade0adff;
-            color: #003f01ff;
-            font-size: 18px;
-            text-decoration: none;
-            transition: background-color 0.3s;
-        }
-        .btn-icon:hover {
-            background-color: #29a96f;
-            color: #fff;
-        }
+ .btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ade0adff;
+  color: #003f01ff;
+  font-size: 18px;
+  text-decoration: none;
+  transition: all 0.3s;
+ }
 
+ .btn-icon:hover {
+  background-color: #29a96f;
+  color: #fff;
+ }
 
-        body {
-        font-family: "Lato", Arial, sans-serif;
-        position: relative;        /* penting biar ::before/::after muncul */
-        min-height: 100vh;
-        margin: 0;
-         background: linear-gradient(120deg, #e8f5e9 0%, #d7e7d7 40%, #daf2db 100%);
-        overflow-x: hidden;
-        }
+ .header-bar {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  margin-bottom: 20px;
+ }
 
-        .container {
-            max-width: 1300px;
-            margin: 40px auto;
-            padding: 30px;
-        }
-        h2 {
-            font-size: 2rem;
-	        color: #006a02;
-            font-weight: bold;
-            margin: 0;
-            text-align: center;
-        }
+ /* ========================= */
+ /* Swiper / Promo Cards */
+ /* ========================= */
+ .swiper {
+  width: 100%;
+  padding-bottom: 40px;
+ }
 
-        .swiper {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding-bottom: 40px;
-        }
-        .swiper-wrapper {
-            align-items: stretch;
-        }
-        .swiper-slide {
-            display: flex;
-            justify-content: center;
-            align-items: stretch;
-        }
+ .swiper-wrapper {
+  align-items: stretch;
+ }
 
-        .promo-card {
-            background: #fff;
-            border-radius: 16px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.10);
-            width: 420px;
-            height: 420px;
-            display: block;
-            position: relative;
-            overflow: hidden;
-            transition: box-shadow 0.2s;
-            text-decoration: none;
-            color: inherit;
-        }
-        .promo-card:hover {
-            box-shadow: 0 8px 32px rgba(0,0,0,0.14);
-        }
-        .promo-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .promo-title {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5); /* overlay menutupi penuh */
-            color: #ffffffff;
-            font-size: 1.8rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
+ .swiper-slide {
+  display: flex;
+  justify-content: center;
+ }
 
-        @media (max-width: 1100px) {
-            .swiper { max-width: 98vw; }
-            .promo-card { width: 95vw; height: 340px; }
-        }
+ .promo-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+ }
 
-        @media (max-width: 600px) {
-            .promo-grid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 16px;
-                justify-items: center;
-            }
-            .promo-card {
-                width: 95%;
-                margin: 0 auto;
-            }
-        }
+ .promo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+ }
 
-        footer {
-            text-align: center;
-            padding: 16px;
-            background: #c5eec7;
-            color: #000000;
-            font-size: 14px;
-            margin-top: 40px;
-            border-radius: 12px 12px 0 0;
-        }
-    </style>
+ .promo-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+ }
+
+ /* Footer */
+ footer {
+  text-align: center;
+  padding: 16px;
+  background: #c5eec7;
+  color: #000;
+  font-size: 14px;
+  margin-top: 40px;
+  border-radius: 12px 12px 0 0;
+ }
+
+ /* ========================= */
+ /* Responsive */
+ /* ========================= */
+ @media (max-width: 768px) {
+  h2 {
+   font-size: 1.5rem;
+  }
+
+  .swiper {
+   padding-bottom: 30px;
+  }
+
+  .promo-card {
+   max-width: 90%;
+  }
+ }
+
+ @media (max-width: 480px) {
+  .promo-card {
+   max-width: 95%;
+  }
+
+  .btn-icon {
+   width: 36px;
+   height: 36px;
+   font-size: 16px;
+  }
+ }
+ </style>
 </head>
+
 <body>
-        <!-- Header -->
-    <header class="header-top">
-        <div class="header-left">
-            <img src="<?= base_url('assets/icons/sakinah_logo.png'); ?>" class="logo" alt="Logo Sakinah Mart">
-        </div>
-    </header>
-            <div class="container">
-                <div class="header-bar">
-    <h2><?= $kategori->nama_kategori; ?></h2>
-    <a href="<?= site_url('user'); ?>" class="btn-icon btn-kembali">
-        <i class="fa-solid fa-arrow-left"></i>
+ <header class="header-top">
+  <img src="<?= base_url('assets/icons/sakinah_logo.png'); ?>" class="logo" alt="Logo Sakinah Mart">
+ </header>
+
+ <div class="container">
+  <div class="header-bar">
+   <a href="<?= site_url('user'); ?>" class="btn-icon">
+    <i class="fa-solid fa-arrow-left"></i>
+   </a>
+  </div>
+  <h2><?= $kategori->nama_kategori; ?></h2>
+ </div>
+
+ <div class="swiper">
+  <div class="swiper-wrapper">
+   <?php foreach ($flyer as $item): ?>
+   <div class="swiper-slide">
+    <a href="<?= site_url('user/flyer/'.$item->id_flyer); ?>" class="promo-card">
+     <img src="<?= base_url('uploads/flyer/'.$item->gambar); ?>" alt="<?= $item->nama_flyer; ?>">
     </a>
-</div>
-        </div>
+   </div>
+   <?php endforeach; ?>
+  </div>
+  <div class="swiper-pagination"></div>
+ </div>
 
-        <div class="swiper">
-            <div class="swiper-wrapper">
-                <?php foreach ($flyer as $item): ?>
-                <div class="swiper-slide">
-                    <a href="<?= site_url('user/flyer/'.$item->id_flyer); ?>" class="promo-card">
-                        <img src="<?= base_url('uploads/flyer/'.$item->gambar); ?>" alt="<?= $item->nama_flyer; ?>">
-                        <div class="promo-title"><?= $item->nama_flyer; ?></div>
-                    </a>
-                </div>
-                <?php endforeach; ?>
-            </div>
-            <div class="swiper-pagination"></div>
-        </div>
-    </div>
+ <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+ <script>
+ var swiper = new Swiper('.swiper', {
+  loop: true,
+  slidesPerView: 3,
+  spaceBetween: 30,
+  centeredSlides: true,
+  speed: 800,
+  pagination: {
+   el: '.swiper-pagination',
+   clickable: true
+  },
+  autoplay: {
+   delay: 3000,
+   disableOnInteraction: false
+  },
+  breakpoints: {
+   0: {
+    slidesPerView: 1,
+    spaceBetween: 16
+   },
+   601: {
+    slidesPerView: 2,
+    spaceBetween: 20
+   },
+   901: {
+    slidesPerView: 3,
+    spaceBetween: 30
+   }
+  }
+ });
+ </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
-    <script>
-        var swiper = new Swiper('.swiper', {
-            loop: true,
-            slidesPerView: 3,
-            spaceBetween: 40,
-            centeredSlides: true,
-            speed: 800,
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true
-            },
-            autoplay: {
-                delay: 3000,
-                disableOnInteraction: false
-            },
-            breakpoints: {
-                0: { // untuk layar <=600px
-                    slidesPerView: 1,
-                    spaceBetween: 16,
-                    centeredSlides: true
-                },
-                601: { // untuk layar >600px
-                    slidesPerView: 3,
-                    spaceBetween: 40,
-                    centeredSlides: true
-                }
-            }
-        });
-    </script>
-
-    <footer>
-    <p>© Copyright IT Team RSIS 2025. All Rights Reserved.</p>
-    </footer>
-
-</body>
-</html>
+ <footer>

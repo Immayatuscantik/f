@@ -17,7 +17,6 @@ class Admin extends CI_Controller {
             redirect('auth/login');
         }
     }
-
     // List semua flyer (admin bisa lihat semua)
     public function index()
     {
